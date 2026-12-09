@@ -13,7 +13,6 @@ You'll need two terminal windows open.
 Copy and paste this entire block:
 
 ```bash
-export PATH="/path/to/node/bin:$PATH"
 cd path/to/square-item-lister/server
 npm run dev
 ```
@@ -35,7 +34,6 @@ You should see:
 Copy and paste this entire block:
 
 ```bash
-export PATH="/path/to/node/bin:$PATH"
 cd path/to/square-item-lister/client
 npm run dev
 ```
@@ -120,8 +118,8 @@ Check the server terminal for error messages. Common issues:
 Create aliases in your `~/.zshrc` or `~/.bashrc`:
 
 ```bash
-alias square-server='export PATH="/path/to/node/bin:$PATH" && cd path/to/square-item-lister/server && npm run dev'
-alias square-client='export PATH="/path/to/node/bin:$PATH" && cd path/to/square-item-lister/client && npm run dev'
+alias square-server='cd path/to/square-item-lister/server && npm run dev'
+alias square-client='cd path/to/square-item-lister/client && npm run dev'
 ```
 
 Then you can just run:

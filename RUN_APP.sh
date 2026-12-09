@@ -3,9 +3,6 @@
 # Square Item Lister - Easy Startup Script
 # This script will start both server and client for you
 
-# Add npm to PATH
-export PATH="/path/to/node/bin:$PATH"
-
 echo "╔════════════════════════════════════════════════╗"
 echo "║   🚀 Square Item Lister - Starting App...     ║"
 echo "╚════════════════════════════════════════════════╝"

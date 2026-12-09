@@ -2,9 +2,6 @@
 
 # Square Item Lister - Quick Start Script
 
-# Add npm to PATH
-export PATH="/path/to/node/bin:$PATH"
-
 echo "🚀 Starting Square Item Lister..."
 echo ""
 

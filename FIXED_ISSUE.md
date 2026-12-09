@@ -16,7 +16,7 @@ npm: command not found
 
 The `npm` command wasn't in the system PATH when the script ran. The Node.js and npm installed by Goose are located in:
 ```
-/path/to/node/bin/
+/path/to/node/bin
 ```
 
 Scripts need to explicitly add this to the PATH to find npm.
@@ -25,7 +25,7 @@ Scripts need to explicitly add this to the PATH to find npm.
 
 I've updated both startup scripts to include the PATH:
 
-**RUN_APP.sh** and **start.sh** now include:
+**RUN_APP.sh** and **start.sh** need npm on your PATH. If it is missing, add your Node.js bin folder:
 ```bash
 export PATH="/path/to/node/bin:$PATH"
 ```
@@ -43,14 +43,12 @@ cd path/to/square-item-lister
 
 **Terminal 1 - Server:**
 ```bash
-export PATH="/path/to/node/bin:$PATH"
 cd path/to/square-item-lister/server
 npm run dev
 ```
 
 **Terminal 2 - Client:**
 ```bash
-export PATH="/path/to/node/bin:$PATH"
 cd path/to/square-item-lister/client
 npm run dev
 ```
@@ -106,8 +104,8 @@ It's the most reliable because:
 Add these to your `~/.zshrc`:
 
 ```bash
-alias square-server='export PATH="/path/to/node/bin:$PATH" && cd path/to/square-item-lister/server && npm run dev'
-alias square-client='export PATH="/path/to/node/bin:$PATH" && cd path/to/square-item-lister/client && npm run dev'
+alias square-server='cd path/to/square-item-lister/server && npm run dev'
+alias square-client='cd path/to/square-item-lister/client && npm run dev'
 ```
 
 Then reload:

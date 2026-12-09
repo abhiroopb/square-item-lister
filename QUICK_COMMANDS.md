@@ -4,14 +4,12 @@
 
 ### Terminal 1 - Server
 ```bash
-export PATH="/path/to/node/bin:$PATH"
 cd path/to/square-item-lister/server
 npm run dev
 ```
 
 ### Terminal 2 - Client
 ```bash
-export PATH="/path/to/node/bin:$PATH"
 cd path/to/square-item-lister/client
 npm run dev
 ```
@@ -80,7 +78,6 @@ cd client && npm install
 
 ### Check Node/NPM Version
 ```bash
-export PATH="/path/to/node/bin:$PATH"
 node --version
 npm --version
 ```
@@ -117,8 +114,8 @@ Add to `~/.zshrc` or `~/.bashrc`:
 
 ```bash
 # Square Item Lister Aliases
-alias square-server='export PATH="/path/to/node/bin:$PATH" && cd path/to/square-item-lister/server && npm run dev'
-alias square-client='export PATH="/path/to/node/bin:$PATH" && cd path/to/square-item-lister/client && npm run dev'
+alias square-server='cd path/to/square-item-lister/server && npm run dev'
+alias square-client='cd path/to/square-item-lister/client && npm run dev'
 alias square-cd='cd path/to/square-item-lister'
 alias square-kill='lsof -ti:3001 | xargs kill -9 2>/dev/null; lsof -ti:3000 | xargs kill -9 2>/dev/null; echo "Ports cleared"'
 ```
@@ -142,12 +139,12 @@ square-kill    # Kill all processes
 
 ### Quick Server Test
 ```bash
-export PATH="/path/to/node/bin:$PATH" && curl http://localhost:3001/api/health
+curl http://localhost:3001/api/health
 ```
 
 ### Quick Full Test
 ```bash
-export PATH="/path/to/node/bin:$PATH" && cd path/to/square-item-lister/server && npm run dev &
+cd path/to/square-item-lister/server && npm run dev &
 sleep 5
 curl http://localhost:3001/api/health
 ```

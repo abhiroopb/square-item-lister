@@ -40,16 +40,20 @@
 - Square Developer Account ([Sign up](https://developer.squareup.com/))
 - OpenAI API Key ([Get key](https://platform.openai.com/api-keys))
 
-### Installation
+## Install
+
+Download the latest source from [Releases](https://github.com/abhiroopb/square-item-lister/releases/latest), or clone it:
 
 ```bash
-# Clone or navigate to the project
+git clone https://github.com/abhiroopb/square-item-lister.git
 cd square-item-lister
 
 # Install dependencies
 cd client && npm install
 cd ../server && npm install
 ```
+
+The hosted demo's backend is offline, so run it locally with your own Square sandbox token and OpenAI key.
 
 ### Configuration
 
