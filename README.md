@@ -1,63 +1,46 @@
-# 📦 Square Item Lister
+# Item lister
 
-> AI-powered web app that transforms product photos into professional Square catalog listings
+**Snap a product photo. Get a draft Square listing.**
 
-[![React](https://img.shields.io/badge/React-18.3-blue.svg)](https://reactjs.org/)
-[![Node.js](https://img.shields.io/badge/Node.js-18+-green.svg)](https://nodejs.org/)
-[![OpenAI](https://img.shields.io/badge/OpenAI-GPT--4-orange.svg)](https://openai.com/)
-[![Square](https://img.shields.io/badge/Square-API-black.svg)](https://developer.squareup.com/)
+![Item lister with a sample teapot photo: the original beside a cleaned-up studio version, and the drafted title and price below](docs/item-lister.jpg)
 
-## ✨ Features
+Listing a product is a small chore that never gets smaller. Photograph it, clean up the photo, think of a title, write a description, guess a price, then type it all into the right fields. Now do that for the whole shelf.
 
-### 📸 Smart Image Capture
-- **Camera Access**: Take photos directly from your device
-- **File Upload**: Support for JPG, PNG images
-- **Image Enhancement**: Auto-improve quality with AI
-- **Before/After Preview**: See the transformation
+I built Item lister over a weekend to run that whole loop from one photo. You take the picture. It drafts the title, description and price, and waits for you to check them. Only then does it create the item in Square.
 
-### 🤖 AI-Powered Content Generation
-- **Smart Titles**: GPT-4 Vision analyzes images and creates catchy product names
-- **Rich Descriptions**: AI-generated product descriptions with web search context
-- **Price Suggestions**: Intelligent pricing recommendations
-- **Instant Results**: Generate all content with one click
+## What you get
 
-### 💰 Square Integration
-- **Direct Publishing**: Create catalog items in Square with one click
-- **Image Upload**: Automatic upload to Square CDN
-- **Sandbox Testing**: Safe testing environment
-- **Real-time Sync**: Items appear instantly in Square Dashboard
+- **Photo in.** Use your camera or upload a JPG or PNG.
+- **A first draft.** A vision model looks at the photo and writes a title, a description and a suggested price.
+- **You stay in charge.** Every field is editable, and nothing is created until you press publish.
+- **Straight into Square.** The item and its photo land in your Square catalog, in a Square test (sandbox) account by default, so nothing goes live.
 
-### 🎨 Beautiful UI
-- **Mobile-First**: Responsive design works on all devices
-- **Intuitive Workflow**: Step-by-step guided process
-- **Real-time Feedback**: Loading states, error messages, success notifications
-- **Modern Design**: Clean, professional interface
+**About the white background.** The screenshot shows the product cut out and put on white. That step used [remove.bg](https://www.remove.bg/), which has since shut down its API, so Item lister now keeps your original photo. Swapping in another background remover is on the "Not done yet" list below.
 
-## 🚀 Quick Start
+## Who it's for
 
-### Prerequisites
-- Node.js 18+ ([Download](https://nodejs.org/))
-- Square Developer Account ([Sign up](https://developer.squareup.com/))
-- OpenAI API Key ([Get key](https://platform.openai.com/api-keys))
+Square developers and tinkerers who want to see a photo-to-listing flow working end to end, or borrow pieces of it. It's a prototype that runs on your own machine with your own keys. It's a personal project, not a Square product.
 
-## Install
+## How it works
 
-Download the latest source from [Releases](https://github.com/abhiroopb/square-item-lister/releases/latest), or clone it:
+1. **Capture.** The React app takes a photo from your camera or a file.
+2. **Draft.** OpenAI's `gpt-4o` reads the image and drafts the title, description and price.
+3. **Review.** You edit anything that's off.
+4. **Publish.** The server uploads the photo and creates the catalog item through the Square API.
+
+## Run it
+
+You need Node.js 18+, a [Square developer account](https://developer.squareup.com/) (a sandbox token is fine) and an [OpenAI API key](https://platform.openai.com/api-keys).
 
 ```bash
 git clone https://github.com/abhiroopb/square-item-lister.git
 cd square-item-lister
-
-# Install dependencies
 cd client && npm install
 cd ../server && npm install
 ```
 
-The hosted demo's backend is offline, so run it locally with your own Square sandbox token and OpenAI key.
-
-### Configuration
-
 Create `server/.env`:
+
 ```env
 PORT=3001
 SQUARE_ACCESS_TOKEN=your_square_sandbox_token
@@ -65,176 +48,31 @@ SQUARE_ENVIRONMENT=sandbox
 OPENAI_API_KEY=your_openai_api_key
 ```
 
-### Run
+You can also paste your Square token and OpenAI key into the app's settings instead. They're kept in the browser's local storage and sent with each request, so don't do that on a shared computer.
 
-**Option 1 - Quick Start Script:**
-```bash
-./start.sh
-```
+Then start both halves, with `./start.sh` or by hand:
 
-**Option 2 - Manual Start:**
 ```bash
-# Terminal 1 - Server
+# Terminal 1
 cd server && npm run dev
 
-# Terminal 2 - Client
+# Terminal 2
 cd client && npm run dev
 ```
 
-Open **http://localhost:3000** in your browser! 🎉
+Open <http://localhost:3000>. Browsers only allow camera access on `localhost` or HTTPS, so if the camera doesn't start on another address, upload a photo instead.
 
-## 📖 Documentation
+## Under the hood
 
-- **[QUICKSTART.md](QUICKSTART.md)** - Get started in 5 minutes
-- **[SETUP.md](SETUP.md)** - Detailed setup with troubleshooting
-- **[PROJECT.md](PROJECT.md)** - Architecture and technical details
-- **[DEVELOPMENT.md](DEVELOPMENT.md)** - Guide for making changes
-- **[SUMMARY.md](SUMMARY.md)** - Complete build summary
+- **Client:** React 18 and Vite, in `client/`.
+- **Server:** Node, Express, Sharp and Multer, with the OpenAI and Square SDKs, in `server/`.
+- **Endpoints:** `GET /api/health` checks the server is up. The rest cover upload, drafting and creating the listing, plus the old background step, which now hands back the original photo.
+- **Not done yet:** a background remover to replace remove.bg, batch uploads, several photos per item, real web search for descriptions (the current lookup is a stub), and category detection.
 
-## 🎯 How It Works
+[SETUP.md](SETUP.md) has troubleshooting, and [PROJECT.md](PROJECT.md) and [DEVELOPMENT.md](DEVELOPMENT.md) go deeper on the code.
 
-1. **📸 Capture** - Take a photo or upload an image
-2. **✨ Enhance** - AI improves image quality automatically
-3. **🤖 Generate** - AI creates title, description, and suggests price
-4. **✏️ Review** - Edit any field as needed
-5. **🚀 Publish** - Create listing in Square with one click
+The teapot in the screenshot is a public-domain photo from the Metropolitan Museum of Art, and the listing went to a developer sandbox.
 
-## 🛠️ Tech Stack
+## License
 
-### Frontend
-- **React 18** - UI framework
-- **Vite** - Build tool & dev server
-- **Axios** - HTTP client
-- **Context API** - State management
-
-### Backend
-- **Node.js** - Runtime environment
-- **Express** - Web framework
-- **Sharp** - Image processing
-- **OpenAI SDK** - GPT-4 Vision integration
-- **Square SDK** - Catalog API integration
-- **Multer** - File upload handling
-
-## 📱 Screenshots
-
-```
-┌─────────────────────────────────────┐
-│  📦 Square Item Lister              │
-│  AI-powered product listing creator │
-├─────────────────────────────────────┤
-│                                     │
-│  📸 Step 1: Capture or Upload       │
-│  ┌─────────┐  ┌─────────┐         │
-│  │ 📷 Use  │  │ 📁 Upload│         │
-│  │ Camera  │  │  Image   │         │
-│  └─────────┘  └─────────┘         │
-│                                     │
-│  ✨ Step 2: Enhance Image           │
-│  [Original] → [Enhanced]            │
-│                                     │
-│  🤖 Step 3: Review & Edit           │
-│  Title: [AI-generated title]        │
-│  Price: [$XX.XX]                    │
-│  Description: [AI description]      │
-│                                     │
-│  💰 Step 4: Publish to Square       │
-│  [🚀 Create Square Listing]         │
-└─────────────────────────────────────┘
-```
-
-## 🔐 Security
-
-- ✅ Environment variables for API keys
-- ✅ File type and size validation
-- ✅ Sandbox testing environment
-- ✅ CORS configuration
-- ✅ Input sanitization
-- ✅ No sensitive data in git
-
-## 🧪 Testing
-
-```bash
-# Test server health
-curl http://localhost:3001/api/health
-
-# Test complete workflow
-1. Upload image → Should return image path
-2. Enhance image → Should return enhanced path
-3. Analyze image → Should return AI-generated content
-4. Create listing → Should return Square item ID
-```
-
-## 🚀 Deployment
-
-### Frontend (Vercel/Netlify)
-```bash
-cd client
-npm run build
-# Deploy dist/ folder
-```
-
-### Backend (Railway/Heroku)
-```bash
-cd server
-# Set environment variables
-# Deploy with npm start
-```
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
-
-## 📝 License
-
-MIT License - feel free to use for personal or commercial projects
-
-## 🆘 Support
-
-**Need help?**
-1. Check [QUICKSTART.md](QUICKSTART.md) for setup
-2. Read [SETUP.md](SETUP.md) for troubleshooting
-3. Review console logs for errors
-4. Verify API keys are correct
-
-**Common Issues:**
-- Camera not working? → Try file upload or use HTTPS
-- AI not generating? → Check OpenAI API key and credits
-- Square creation failing? → Verify Sandbox token
-- Server won't start? → Check `.env` file exists
-
-## 🎯 Roadmap
-
-- [ ] Background removal integration (remove.bg)
-- [ ] Real web search (Google Custom Search)
-- [ ] Batch upload multiple items
-- [ ] Image editing tools (crop, rotate)
-- [ ] Category auto-detection
-- [ ] Multiple images per item
-- [ ] Mobile app version
-- [ ] Multi-language support
-
-## 🙏 Acknowledgments
-
-- **OpenAI** - GPT-4 Vision API
-- **Square** - Catalog API
-- **Sharp** - Image processing
-- **React** - UI framework
-- **Vite** - Build tool
-
-## 📊 Project Stats
-
-- **Lines of Code**: 2,500+
-- **Components**: 5 React components
-- **API Endpoints**: 5 endpoints
-- **Documentation**: 5 comprehensive guides
-- **Dependencies**: 20+ packages
-
----
-
-**Built with ❤️ using React, Node.js, OpenAI, and Square APIs**
-
-[⭐ Star this repo](https://github.com/yourusername/square-item-lister) if you find it useful!
+MIT
